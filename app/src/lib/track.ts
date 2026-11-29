@@ -1,4 +1,5 @@
 // Anonymous usage analytics (self-hosted Umami, no cookies). Nothing the user types — name, gotra, place — is ever sent.
+import { Capacitor } from '@capacitor/core'
 import { ANALYTICS } from '../config'
 
 declare global {
@@ -9,13 +10,18 @@ declare global {
 const queue: [string, Record<string, string | number> | undefined][] = []
 let loading = false
 
-/** Load the tracker once. It only reports from the production host, so local development is never counted. */
+/** Load the tracker once. It reports from the production website and from the store apps (tagged android/ios);
+ *  local development in a browser is never counted. */
 export function initAnalytics() {
-  if (!ANALYTICS.websiteId || location.hostname !== ANALYTICS.host) return
+  const native = Capacitor.isNativePlatform()
+  if (!ANALYTICS.websiteId || (!native && location.hostname !== ANALYTICS.host)) return
   const s = document.createElement('script')
   s.defer = true
-  s.src = ANALYTICS.script
+  // The apps load from a local origin, so they fetch the tracker (and send events) by absolute URL; the tracker
+  // posts to the folder it was loaded from, i.e. https://<host>/u/api/send.
+  s.src = native ? `https://${ANALYTICS.host}${ANALYTICS.script}` : ANALYTICS.script
   s.dataset.websiteId = ANALYTICS.websiteId
+  s.dataset.tag = native ? Capacitor.getPlatform() : 'web' // filter by platform in the Umami dashboard
   s.dataset.excludeSearch = 'true' // the step number lives in ?s=; keep URLs to one per screen
   s.onload = () => { for (const [e, d] of queue.splice(0)) track(e, d) }
   loading = true

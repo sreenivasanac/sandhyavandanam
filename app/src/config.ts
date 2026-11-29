@@ -9,7 +9,7 @@ export const APP = {
   url: 'https://sandhya.pragnyalabs.com',
   support: 'https://github.com/sreenivasanac/sandhyavandanam/issues', // where the Support page sends questions and corrections
   feedbackApi: 'https://sandhya.pragnyalabs.com/api/feedback', // server/feedback.py: files the in-app feedback as a GitHub issue
-  policyDate: '27 November 2026', // date shown on the privacy policy; change it whenever the policy text changes
+  policyDate: '28 November 2026', // date shown on the privacy policy; change it whenever the policy text changes
 } as const
 
 // Self-hosted Umami, reached through this site's own /u/ path (nginx proxies it to the Umami container), so the

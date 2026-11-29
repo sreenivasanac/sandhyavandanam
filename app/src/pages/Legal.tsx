@@ -30,16 +30,14 @@ export function Privacy() {
       <p>The app never asks for your location. Sunrise, sunset and the day's pañcāṅga are worked out on your device from its time zone, or from a time zone or nearby city you choose in Settings. That choice is saved with your other settings and is not sent anywhere.</p>
       <h2>Notifications</h2>
       <p>The mobile apps can remind you of each sandhyā. These are local notifications: your phone schedules and shows them itself. No server is involved and no notification token is collected.</p>
-      <h2>The mobile apps</h2>
-      <p>The apps collect no data. They contain no analytics and no third-party software that collects data, and they work without a network connection.</p>
-      <h2>The website</h2>
-      <p>The website counts page views with Umami, an analytics tool we host ourselves. It uses no cookies and stores no personal data: it records the page opened, the referring site, the browser and device type, the country worked out from the IP address, and four events (a sandhyā begun, a section reached, a sandhyā completed, a chant clip played) with the time of day, the tradition and the script chosen. The IP address itself is not stored. Nothing you type is included. The site is hosted on a server in Finland, which keeps ordinary web-server logs for a short time for security.</p>
+      <h2>Usage counts</h2>
+      <p>The website and the mobile apps count how they are used with Umami, an analytics tool we host ourselves. There is no account, no advertising ID and no cookie, and nothing is shared with anyone else or used to track you across apps or sites. It records the page or screen opened, the referring site, the browser and device type, the approximate location (country, region and city) worked out from the IP address, and four events (a sandhyā begun, a section reached, a sandhyā completed, a chant clip played) with the time of day, the tradition and the script chosen. The IP address itself is not stored. Nothing you type is included. Each record says whether it came from the website, the Android app or the iPhone app. The apps work without a network connection; counts made while offline are simply not sent. The site is hosted on a server in Finland, which keeps ordinary web-server logs for a short time for security.</p>
       <h2>Feedback you send</h2>
       <p>If you use “Send feedback”, your message is posted as a public issue on the app's GitHub page, with the page you came from, the app type (website, iPhone or Android), and the tradition and script you use. Your name, gotra and place are not included. A contact you add, so we can reply, is not published: it is kept on our server only to answer you.</p>
       <h2>Links to other sites</h2>
       <p>Each step links to <A href={CHANT_VIDEO}>a recorded chant on YouTube</A>, and the credits link to other sites. Those open outside this app and follow their own privacy policies.</p>
       <h2>Children</h2>
-      <p>The app is suitable for all ages and collects nothing from anyone, children included.</p>
+      <p>The app is suitable for all ages. It collects nothing personal from anyone, children included; only the anonymous usage counts described above.</p>
       <h2>Changes and contact</h2>
       <p>If this policy changes, the new text and date will appear on this page. Questions: see <Link className="underline" style={{ color: 'var(--kumkum)' }} to="/support">Support</Link>.</p>
     </Page>

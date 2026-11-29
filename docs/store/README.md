@@ -21,7 +21,7 @@ cd .. && xcodebuild -exportArchive -archivePath build/Sandhya.xcarchive -exportO
 - Bundle ID `com.pragnyalabs.sandhya`, iPhone only, portrait, iOS 15 or later. All of this is in `app/capacitor.config.ts` and the Xcode project.
 - Before each upload raise `CURRENT_PROJECT_VERSION` (build number); raise `MARKETING_VERSION` for a new release.
 - Icon source: `docs/store/icon.svg` (1024 px render in `ios/App/App/Assets.xcassets/AppIcon.appiconset`).
-- Native-only behaviour is behind `NATIVE` in `app/src/lib/reminders.ts`: reminders (local notifications), no analytics, no settings export/import by file.
+- Native-only behaviour is behind `NATIVE` in `app/src/lib/reminders.ts`: reminders (local notifications) and no settings export/import by file. Analytics (Umami) runs in the apps too from 1.0.1, tagged `android`/`ios`.
 
 ## App Store Connect: what to enter
 
@@ -78,6 +78,7 @@ The chant buttons use a synthesised voice (Vāgdhenu, from the Vāgbodhinī proj
 ## App privacy answers
 
 - "Do you or your third-party partners collect data from this app?" → **No**. The label reads "Data Not Collected".
+- **From 1.0.1** (anonymous Umami counts in the app): Yes → Usage Data → Product Interaction, and Location → Coarse Location (Umami stores country, region and city from the IP); both used for Analytics; not linked to the user; not used for tracking. Play Data safety: App activity → App interactions, and Location → Approximate location; each collected, not shared, processed ephemerally: no, required (no opt-out), purpose Analytics; data encrypted in transit; no account so no deletion request.
 - The app asks for no location permission (since build 3): sunrise is worked out from the phone's time zone, or a city the user picks. Local notifications are the only permission. Nothing leaves the phone, so nothing counts as collection.
 - No tracking, no advertising identifier, no third-party SDK other than Capacitor.
 

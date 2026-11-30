@@ -6,6 +6,7 @@ import { Icon } from './Icon'
 import { JapaCounter } from './JapaCounter'
 import { ItemView } from './MantraView'
 import { Md } from './Md'
+import { PanchangaPanel } from './PanchangaPanel'
 
 const FACING = { east: 'Face east', north: 'Face north', west: 'Face west' }
 
@@ -47,6 +48,7 @@ export function StepView({ step, kala, vars, number }: { step: Step; kala: Kala;
       ) : todo.length === 1 && <p className="prose-ui mb-4"><Md text={todo[0]} /></p>}
       {(todo.length > 0 || (s.showInstructions && image)) && step.items.length > 0 && <hr className="rule my-2" />}
       {step.items.map((it, i) => <ItemView key={i} item={it} kala={kala} vars={vars} />)}
+      {step.id === 'sankalpam' && s.detailedSankalpam && <PanchangaPanel onStep />}
       {s.showAudio && videoAt != null && step.items.length > 0 && (
         <p className="muted mt-4 text-sm">
           The chant buttons use a synthesised voice without the Vedic tones. <a className="underline" style={{ color: 'var(--kumkum)' }} href={`${CHANT_VIDEO}&t=${videoAt}s`} target="_blank" rel="noreferrer">Hear this step chanted by T S Ranganathan</a> (opens YouTube).

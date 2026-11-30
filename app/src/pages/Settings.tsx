@@ -1,9 +1,9 @@
-import { Fragment, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
+import { PanchangaPanel } from '../components/PanchangaPanel'
 import { KALAS, KALA_LABEL, SCRIPTS, SCRIPT_LABEL, TRADITIONS, TRADITION_LABEL, type Tradition } from '../config'
 import gotrasJson from '../content/gotras.json'
-import { panchanga } from '../lib/panchanga'
 import { ALL_TZ, COMMON_TZ, PLACES, canonTz, deviceTz, placeOf, tzLabel } from '../lib/places'
 import { NATIVE, allowReminders, defaultTime } from '../lib/reminders'
 import { exportSettings, importSettings, useSettings, type Settings as S } from '../lib/settings'
@@ -188,7 +188,7 @@ export function Settings() {
               <option value="lunar">Lunar, as in Kannada and Telugu usage (caitra, vaiśākha…)</option>
             </select>
           </Field>
-          {place && <PanchangaPreview />}
+          {place && <PanchangaPanel />}
         </div>
       </Section>
 
@@ -229,23 +229,6 @@ function Reminders() {
       ))}
       {denied && <p className="mt-2 text-sm" style={{ color: 'var(--kumkum)' }} role="alert">Notifications are switched off for this app. Allow them in your phone's Settings, then try again.</p>}
     </Section>
-  )
-}
-
-/** Today's computed pañcāṅga so the user can check it against their own calendar. */
-function PanchangaPreview() {
-  const s = useSettings()
-  const pl = placeOf(s)!
-  const p = panchanga(new Date(), pl.lat, pl.lon, s.calendar)
-  const rows: [string, string][] = [['Saṃvatsara', p.samvatsara], ['Ayana', p.ayana], ['Ṛtu', p.rtu], ['Māsa', (p.adhika ? 'adhika ' : '') + p.masa], ['Pakṣa', p.paksha], ['Tithi', p.tithi], ['Vāra', p.vara], ['Nakṣatra', p.nakshatra]]
-  return (
-    <div className="mt-2 rounded-2xl p-4" style={{ background: 'var(--wash)' }}>
-      <p className="mb-2 text-sm font-semibold">Today for {pl.approx ? `the ${pl.label} time zone` : pl.label}</p>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1">
-        {rows.map(([k, v]) => <Fragment key={k}><dt className="muted text-sm">{k}</dt><dd className="font-serif">{v}</dd></Fragment>)}
-      </dl>
-      <p className="muted mt-3 text-sm">Taken at today's sunrise, Lahiri ayanāṃśa. Check it against your pañcāṅgam once.</p>
-    </div>
   )
 }
 

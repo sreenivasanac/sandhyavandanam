@@ -3,7 +3,7 @@ import { Capacitor } from '@capacitor/core'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
-import { APP, CHANT_VIDEO } from '../config'
+import { APP, ARTIFACT, CHANT_VIDEO } from '../config'
 import { useSettings } from '../lib/settings'
 
 function Page({ title, children }: { title: string; children: React.ReactNode }) {
@@ -67,6 +67,15 @@ const KINDS = [['bug', 'Something is wrong'], ['correction', 'A mantra or step t
 
 /** Feedback form: posted to server/feedback.py, which files a GitHub issue. Opened as /feedback?from=<path>. */
 export function Feedback() {
+  if (ARTIFACT) return (
+    <Page title="Send feedback">
+      <p>This copy of the guide can't send messages. Please use the form on the website: <A href={`${APP.url}/feedback`}>{APP.url.replace('https://', '')}/feedback</A>.</p>
+    </Page>
+  )
+  return <FeedbackForm />
+}
+
+function FeedbackForm() {
   const s = useSettings()
   const from = useSearchParams()[0].get('from') ?? ''
   const [kind, setKind] = useState<(typeof KINDS)[number][0]>('bug')

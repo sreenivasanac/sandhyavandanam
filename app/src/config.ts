@@ -14,6 +14,10 @@ export const APP = {
   policyDate: '28 November 2026', // date shown on the privacy policy; change it whenever the policy text changes
 } as const
 
+// The Claude artifact build (scripts/build-artifact.sh) runs in a sandboxed frame: no service worker, no requests to other
+// hosts, and the page URL can't carry paths, so it uses hash routing and sends feedback through the website instead.
+export const ARTIFACT = !!(import.meta as { env?: Record<string, string> }).env?.VITE_ARTIFACT // `?.`: vite.config.ts imports this file under Node, where import.meta.env is undefined
+
 // Self-hosted Umami, reached through this site's own /u/ path (nginx proxies it to the Umami container), so the
 // tracker is first-party. Empty websiteId switches analytics off.
 export const ANALYTICS = {

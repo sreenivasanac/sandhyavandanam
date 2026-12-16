@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useTheme } from './lib/hooks'
 import { countView } from './lib/nudge'
 import { Home } from './pages/Home'
@@ -7,11 +7,14 @@ import { Feedback, Privacy, Support } from './pages/Legal'
 import { Perform } from './pages/Perform'
 import { Read } from './pages/Read'
 import { Settings, Welcome } from './pages/Settings'
+import { ARTIFACT } from './config'
+
+const Router = ARTIFACT ? HashRouter : BrowserRouter
 
 export default function App() {
   useTheme()
   return (
-    <BrowserRouter>
+    <Router>
       <CountViews />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -24,7 +27,7 @@ export default function App() {
         <Route path="/feedback" element={<Feedback />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   )
 }
 

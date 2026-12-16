@@ -2,8 +2,13 @@
 
 A step-by-step guide to the daily sandhyā: what to do, what to say and what it means, one step per screen. It follows Kṛṣṇa Yajur Veda (Āpastamba) in the Smārta and Śrī Vaiṣṇava traditions, for the morning, noon and evening sandhyā.
 
+<a href="https://apps.apple.com/app/sandhyavandanam-guide/id6839481751"><img src="docs/badges/app-store.svg" alt="Download on the App Store" height="40"></a>&nbsp;<a href="https://play.google.com/store/apps/details?id=com.pragnyalabs.sandhya"><img src="docs/badges/google-play.png" alt="Get it on Google Play" height="40"></a>
+
 - **Website** (installable, works offline): https://sandhya.pragnyalabs.com
-- **iPhone and Android apps**: the same code wrapped with Capacitor ([docs/store](docs/store/README.md)). The iPhone app is in App Store review; the Android app is built and waiting for Google Play's closed test.
+- **iPhone app**: [App Store](https://apps.apple.com/app/sandhyavandanam-guide/id6839481751)
+- **Android app**: [Google Play](https://play.google.com/store/apps/details?id=com.pragnyalabs.sandhya)
+
+The phone apps are the same code wrapped with Capacitor ([docs/store](docs/store/README.md)).
 
 Free, no account, no advertising. Nothing you enter leaves your device ([privacy](https://sandhya.pragnyalabs.com/privacy)).
 

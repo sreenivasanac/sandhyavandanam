@@ -136,6 +136,17 @@ export function Home() {
           )}
         </section>
 
+        {/* Store badges on the website only: the apps themselves must not point to a store (and never to the other one). */}
+        {!NATIVE && (
+          <section className="mt-10 text-center" aria-label="Phone apps">
+            <p className="muted mb-3 text-sm">Also as a phone app, with daily reminders</p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a href={APP.appStore} target="_blank" rel="noreferrer"><img src="/badges/app-store.svg" alt="Download on the App Store" className="h-10 w-auto" /></a>
+              <a href={APP.playStore} target="_blank" rel="noreferrer"><img src="/badges/google-play.png" alt="Get it on Google Play" className="h-10 w-auto" /></a>
+            </div>
+          </section>
+        )}
+
         <footer className="muted mt-12 border-t pt-5 text-sm leading-relaxed" style={{ borderColor: 'var(--line)' }}>
           <p>
             {TRADITION_LABEL[s.tradition]}, Kṛṣṇa Yajur Veda (Āpastamba), compiled from the procedure texts of Sunder Kidambi, K. Chakravarthy, Pandit Sri Rama and others. The text is still being reviewed, so where your own teacher or family practice differs, follow them.

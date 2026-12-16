@@ -7,6 +7,8 @@ export const APP = {
   backgroundColor: '#faf7f2', // rice paper
   repo: 'https://github.com/sreenivasanac/sandhyavandanam',
   url: 'https://sandhya.pragnyalabs.com',
+  appStore: 'https://apps.apple.com/app/sandhyavandanam-guide/id6839481751',
+  playStore: 'https://play.google.com/store/apps/details?id=com.pragnyalabs.sandhya',
   support: 'https://github.com/sreenivasanac/sandhyavandanam/issues', // where the Support page sends questions and corrections
   feedbackApi: 'https://sandhya.pragnyalabs.com/api/feedback', // server/feedback.py: files the in-app feedback as a GitHub issue
   policyDate: '28 November 2026', // date shown on the privacy policy; change it whenever the policy text changes

@@ -2,13 +2,11 @@
 
 A guided-ritual app for Sandhyāvandanam: step-by-step Perform mode and a Read mode, for the web and, through Capacitor, iPhone and Android.
 
-## Layout
+## Read before you change
 
-- `app/`: the app. Vite, React, TypeScript, Tailwind. `src/content/` holds the mantras and steps, `src/lib/` the logic, `src/pages/` and `src/components/` the screens. `app/ios/` and `app/android/` are the Capacitor projects.
-- `docs/REQUIREMENTS.md`: product and technical decisions. Read it before changing behaviour.
-- `docs/CONTENT_GUIDE.md`: how mantras and steps are authored. `docs/REVIEW_NOTES.md`: open items for a knowledgeable reviewer.
-- `docs/reference/`: the source texts. `docs/store/`: store listings and build steps.
-- `server/feedback.py`: the feedback receiver.
+- Behaviour: `docs/REQUIREMENTS.md`, the product and technical decisions.
+- Mantras or steps: `docs/CONTENT_GUIDE.md`, how they are authored. Open items for a knowledgeable reviewer are in `docs/REVIEW_NOTES.md`; the source texts are in `docs/reference/`.
+- A store listing or store build: `docs/store/`.
 
 ## Commands
 

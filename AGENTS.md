@@ -7,6 +7,7 @@ A guided-ritual app for Sandhyāvandanam: step-by-step Perform mode and a Read m
 - Behaviour: `docs/REQUIREMENTS.md`, the product and technical decisions.
 - Mantras or steps: `docs/CONTENT_GUIDE.md`, how they are authored. Open items for a knowledgeable reviewer are in `docs/REVIEW_NOTES.md`; the source texts are in `docs/reference/`.
 - A store listing or store build: `docs/store/`.
+- `server/feedback.py` receives the in-app feedback form. It is the one exception to the no-backend rule below, and a change to it needs its own redeploy (README, "Feedback form").
 
 ## Commands
 

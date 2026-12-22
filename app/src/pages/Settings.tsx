@@ -96,7 +96,7 @@ export function Welcome() {
   ]
   const cur = screens[n]
   return (
-    <div className="mx-auto flex min-h-dvh max-w-xl flex-col px-5 pb-6 pt-[calc(env(safe-area-inset-top)+1rem)]">
+    <div className="mx-auto flex min-h-dvh max-w-xl flex-col px-5 pt-[calc(env(safe-area-inset-top)+1rem)]">
       <div className="flex items-center gap-2">
         {n > 0 ? <button className="icon-btn -ml-2" onClick={() => setN(n - 1)} aria-label="Back"><Icon name="left" /></button> : <Link to={back} replace className="icon-btn -ml-2" aria-label="Back"><Icon name="left" /></Link>}
         <div className="ml-auto flex gap-1.5" aria-label={`Step ${n + 1} of ${screens.length}`}>
@@ -108,7 +108,7 @@ export function Welcome() {
         {cur.lead && <p className="muted mt-2">{cur.lead}</p>}
         <div className="mt-6">{cur.body}</div>
       </div>
-      <div className="sticky bottom-0 mt-6 grid gap-2 pt-3" style={{ background: 'var(--paper)' }}>
+      <div className="sticky bottom-0 mt-6 grid gap-2 pb-[calc(env(safe-area-inset-bottom)+0.9rem)] pt-3" style={{ background: 'var(--paper)' }}>
         {n < screens.length - 1
           ? <button className="btn btn-primary btn-lg" onClick={() => setN(n + 1)}>Continue</button>
           : <button className="btn btn-primary btn-lg" onClick={finish}>{s.name || s.gotra ? 'Save and begin' : 'Skip for now'}</button>}
